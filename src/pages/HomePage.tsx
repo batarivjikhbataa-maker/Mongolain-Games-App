@@ -74,12 +74,12 @@ export function HomePage() {
   const featuredGames = games.slice(0, 4);
 
   return (
-    <div className="space-y-10">
+    <div className="min-w-0 space-y-7 sm:space-y-10">
       {/* Large Editorial Hero Banner */}
       {isSeasonalActive ? (
         <section
           ref={heroRef}
-          className="relative overflow-hidden rounded-2xl border border-[var(--winter-gold-border)] bg-[#0B0B0D] min-h-[380px] sm:min-h-[420px] lg:min-h-[460px] xl:min-h-[500px] flex items-center"
+          className="relative overflow-hidden rounded-2xl border border-[var(--winter-gold-border)] bg-[#0B0B0D] min-h-[300px] sm:min-h-[420px] lg:min-h-[460px] xl:min-h-[500px] flex items-center"
         >
           {/* Panoramic New Year Winter Fantasy Artwork with responsive crop & parallax */}
           <div
@@ -126,37 +126,37 @@ export function HomePage() {
 
           <HeroSnowAccent />
 
-          <div className="relative z-10 w-full max-w-2xl p-6 sm:p-9 lg:p-12 xl:p-14">
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#D4AF37]">
+          <div className="relative z-10 min-w-0 w-full max-w-2xl p-4 sm:p-9 lg:p-12 xl:p-14">
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#D4AF37] break-words">
               <Snowflake className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{t.seasonal.heroKicker}</span>
             </p>
 
-            <h1 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-[#F5F5F5] sm:text-4xl lg:text-[2.75rem]">
+            <h1 className="mt-2.5 font-display text-2xl font-bold leading-tight tracking-tight text-[#F5F5F5] break-words sm:mt-3 sm:text-4xl lg:text-[2.75rem]">
               {t.seasonal.heroTitle}
             </h1>
 
-            <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-zinc-200 sm:text-base">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-200 break-words sm:mt-3.5 sm:text-base">
               {t.seasonal.heroSubtitle}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3">
               <button
                 type="button"
                 onClick={() => setPage('games')}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-hover)] whitespace-nowrap shrink-0 transition-colors duration-150"
+                className="inline-flex min-h-[44px] max-w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-[var(--accent-hover)] whitespace-normal sm:px-5 sm:whitespace-nowrap transition-colors duration-150"
               >
                 <span>{t.seasonal.heroExploreGames}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </button>
 
 
               <button
                 type="button"
                 onClick={() => setPage('mongol-ai')}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/15 bg-black/40 px-4 py-2.5 text-sm font-medium text-zinc-200 backdrop-blur-xs hover:border-[var(--accent-border)] hover:text-white whitespace-nowrap shrink-0 transition-colors duration-150"
+                className="inline-flex min-h-[44px] max-w-full items-center justify-center gap-2 rounded-lg border border-white/15 bg-black/40 px-4 py-2.5 text-center text-sm font-medium text-zinc-200 backdrop-blur-xs hover:border-[var(--accent-border)] hover:text-white whitespace-normal sm:whitespace-nowrap transition-colors duration-150"
               >
-                <Bot className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
+                <Bot className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
                 <span>{t.mongolAi.openButton}</span>
               </button>
             </div>
@@ -165,36 +165,36 @@ export function HomePage() {
       ) : (
         <section className="overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
           <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
-            <div className="flex flex-col justify-center p-5 sm:p-8 lg:col-span-7 lg:p-10 xl:p-12">
-              <p className="text-xs font-medium tracking-wide text-[var(--accent-primary)]">
+            <div className="min-w-0 flex flex-col justify-center p-4 sm:p-8 lg:col-span-7 lg:p-10 xl:p-12">
+              <p className="text-xs font-medium tracking-wide text-[var(--accent-primary)] break-words">
                 {t.home.heroKicker}
               </p>
-              <h1 className="mt-3 font-display text-2xl font-bold leading-tight tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-4xl xl:text-[2.6rem]">
+              <h1 className="mt-2.5 font-display text-xl font-bold leading-tight tracking-tight text-[var(--text-primary)] break-words sm:mt-3 sm:text-3xl lg:text-4xl xl:text-[2.6rem]">
                 {t.home.heroTitle}
               </h1>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] break-words sm:mt-4 sm:text-base">
                 {t.home.heroSubtitle}
               </p>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3">
                 <button
                   type="button"
                   onClick={() => setPage('mongol-ai')}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-white whitespace-nowrap shrink-0 transition-colors duration-150"
+                  className="inline-flex min-h-[44px] max-w-full items-center justify-center gap-2 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-2.5 text-center text-sm font-semibold text-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-white whitespace-normal sm:px-5 sm:whitespace-nowrap transition-colors duration-150"
                 >
-                  <Bot className="h-4 w-4" aria-hidden="true" />
+                  <Bot className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{t.mongolAi.openButton}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setPage('games')}
-                  className="inline-flex min-h-[44px] items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent-border)] whitespace-nowrap shrink-0 transition-colors duration-150"
+                  className="inline-flex min-h-[44px] max-w-full items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-4 py-2.5 text-center text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent-border)] whitespace-normal sm:px-5 sm:whitespace-nowrap transition-colors duration-150"
                 >
                   {t.home.browseLibrary}
                 </button>
               </div>
             </div>
 
-            <div className="relative min-h-[220px] sm:min-h-[280px] lg:col-span-5 lg:min-h-[360px] xl:min-h-[410px]">
+            <div className="relative min-h-[168px] sm:min-h-[280px] lg:col-span-5 lg:min-h-[360px] xl:min-h-[410px]">
               <img
                 src={HERO_BANNER_IMAGE}
                 alt="LOREVERSE featured tactical arena backdrop"
@@ -211,7 +211,7 @@ export function HomePage() {
       )}
 
       {/* Platform Metric Strip */}
-      <section aria-label="Platform Overview" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section aria-label="Platform Overview" className="grid grid-cols-2 gap-2.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
         <StatisticsCard
           label={t.home.platformMetrics.activeGuides}
           value={String(builds.length)}
@@ -220,10 +220,12 @@ export function HomePage() {
           label={t.home.platformMetrics.trackedTitles}
           value={String(games.length)}
         />
-        <StatisticsCard
-          label={t.home.platformMetrics.supportedLocales}
-          value="EN / MN"
-        />
+        <div className="col-span-2 sm:col-span-1">
+          <StatisticsCard
+            label={t.home.platformMetrics.supportedLocales}
+            value="EN / MN"
+          />
+        </div>
       </section>
 
       {/* Seasonal Winter Festival & New Year Event Hub */}
@@ -231,19 +233,19 @@ export function HomePage() {
       {/* Featured Genshin Impact Builds: 1 col mobile -> 2 col tablet -> 3 col laptop -> 4 col desktop */}
       {featuredBuilds.length > 0 && (
       <section className="space-y-4">
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+          <h2 className="font-display text-lg font-bold text-[var(--text-primary)] sm:text-xl">
             {t.home.featuredBuildsTitle}
           </h2>
           <button
             type="button"
             onClick={() => setPage('genshin-builds')}
-            className="text-xs font-semibold text-[var(--accent-primary)] hover:underline whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[36px] items-center text-xs font-semibold text-[var(--accent-primary)] hover:underline whitespace-nowrap shrink-0 sm:min-h-0"
           >
             {t.controls.viewAll}
           </button>
         </div>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           {featuredBuilds.map((build) => (
             <BuildCard
               key={build.id}
@@ -259,19 +261,19 @@ export function HomePage() {
 
       {/* Featured Games Library */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+          <h2 className="font-display text-lg font-bold text-[var(--text-primary)] sm:text-xl">
             {t.home.trendingGamesTitle}
           </h2>
           <button
             type="button"
             onClick={() => setPage('games')}
-            className="text-xs font-semibold text-[var(--accent-primary)] hover:underline whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[36px] items-center text-xs font-semibold text-[var(--accent-primary)] hover:underline whitespace-nowrap shrink-0 sm:min-h-0"
           >
             {t.controls.viewAll}
           </button>
         </div>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           {featuredGames.map((game) => (
             <GameCard key={game.id} game={game} onSelect={openGameDetails} />
           ))}
@@ -280,19 +282,19 @@ export function HomePage() {
 
       {/* Latest News & Updates */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+          <h2 className="font-display text-lg font-bold text-[var(--text-primary)] sm:text-xl">
             {t.home.latestNewsTitle}
           </h2>
           <button
             type="button"
             onClick={() => setPage('news')}
-            className="text-xs font-semibold text-[var(--accent-primary)] hover:underline whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[36px] items-center text-xs font-semibold text-[var(--accent-primary)] hover:underline whitespace-nowrap shrink-0 sm:min-h-0"
           >
             {t.controls.viewAll}
           </button>
         </div>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {news.map((item) => (
             <NewsCard key={item.id} item={item} onOpen={setActiveNews} />
           ))}

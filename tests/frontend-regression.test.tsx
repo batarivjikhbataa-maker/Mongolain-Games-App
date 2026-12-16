@@ -74,13 +74,14 @@ describe('Frontend Regression & Rendering Tests', () => {
     assert.ok(translations.mn.auth.signOut.length > 0);
   });
 
-  it('renders full App shell with header, desktop sidebar, mobile bottom nav, and winter snowfall overlay', () => {
+  it('renders full App shell with header, collapsible sidebar, floating Site AI, snowfall overlay, and no mobile bottom nav', () => {
     const html = renderToStaticMarkup(React.createElement(App));
     assert.ok(html.includes('MONGOLAIN'));
     assert.ok(html.includes('GAMES'));
     assert.ok(html.includes('Mongol AI'));
     assert.ok(html.includes('pointer-events-none'));
     assert.ok(html.includes('lg:hidden'));
+    assert.equal(html.includes('Mobile Bottom Navigation'), false);
   });
 
   it('renders Genshin Builds, Marketplace, Account Marketplace, Mongol AI, Notifications, and Admin Dashboard cleanly', () => {

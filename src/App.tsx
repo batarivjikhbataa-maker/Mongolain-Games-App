@@ -3,7 +3,6 @@ import { MotionConfig, motion } from 'motion/react';
 import { AuthModal } from './components/auth/AuthModal';
 import { FloatingAiButton } from './components/ai/FloatingAiButton';
 import { Header } from './components/layout/Header';
-import { MobileBottomNavigation } from './components/layout/MobileBottomNavigation';
 import { MobileDrawer } from './components/layout/MobileDrawer';
 import { Sidebar } from './components/layout/Sidebar';
 import { SnowfallOverlay } from './components/seasonal/SeasonalEffects';
@@ -92,13 +91,13 @@ function MongolainGamesShell() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <Header />
 
-      <div className="mx-auto flex w-full max-w-[1760px] flex-1">
+      <div className="mx-auto flex w-full max-w-[1760px] min-w-0 flex-1">
         <Sidebar />
 
-        <main className="min-w-0 flex-1 px-4 pb-24 pt-5 sm:px-6 sm:pb-12 md:pt-7 lg:px-8 xl:px-10">
+        <main className="min-w-0 flex-1 px-3 pb-24 pt-4 sm:px-6 sm:pb-12 md:pt-7 lg:px-8 xl:px-10">
           <div className="mx-auto max-w-[1440px]">
             <motion.div
               key={page}
@@ -121,7 +120,6 @@ function MongolainGamesShell() {
 
       <FloatingAiButton />
       <SnowfallOverlay />
-      <MobileBottomNavigation />
       <MobileDrawer />
 
       <SeasonalSettingsModal

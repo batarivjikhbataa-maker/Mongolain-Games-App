@@ -92,27 +92,27 @@ export function GameCard({
           </span>
         )}
       </div>
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-4">
         <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
           <span>{game.genre[language]}</span>
           {game.releaseYear > 0 && <><span aria-hidden="true">·</span><span>{game.releaseYear}</span></>}
         </div>
 
-        <h3 className="mt-2 font-display text-base font-semibold text-[var(--text-primary)]">
+        <h3 className="mt-2 font-display text-lg font-bold leading-snug text-[var(--text-primary)] break-words sm:text-base sm:font-semibold">
           {game.title}
         </h3>
-        <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[var(--text-secondary)] line-clamp-2">
+        <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[var(--text-secondary)] line-clamp-3 sm:line-clamp-2">
           {game.summary[language]}
         </p>
 
-        <div className="mt-4 flex items-center justify-between border-t border-[var(--border-hairline)] pt-3">
-          <span className="font-mono-num text-xs text-[var(--text-muted)]">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-3">
+          <span className="font-mono-num min-w-0 break-words text-xs text-[var(--text-muted)]">
             {game.platforms.slice(0, 3).join(' / ')}
           </span>
           <button
             type="button"
             onClick={() => onSelect(game.id)}
-            className="min-h-[36px] rounded-md px-3 py-1.5 text-xs font-semibold text-[var(--accent-primary)] hover:bg-[var(--accent-soft)] whitespace-nowrap shrink-0 transition-colors duration-150"
+            className="min-h-[42px] rounded-md px-3.5 py-2 text-xs font-semibold text-[var(--accent-primary)] hover:bg-[var(--accent-soft)] whitespace-nowrap shrink-0 transition-colors duration-150 sm:min-h-[36px] sm:px-3 sm:py-1.5"
           >
             {t.games.openDetails}
           </button>
@@ -160,7 +160,7 @@ export function BuildCard({
           </span>
         )}
       </div>
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex min-w-0 flex-1 flex-col p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
           <span className="inline-flex items-center gap-1.5 font-medium text-[var(--text-primary)]">
             <ElementIcon element={build.element} className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
@@ -169,11 +169,11 @@ export function BuildCard({
           <StatusIndicator status={build.status} />
         </div>
 
-        <h3 className="mt-2 font-display text-base font-semibold text-[var(--text-primary)]">
+        <h3 className="mt-2 font-display text-lg font-bold leading-snug text-[var(--text-primary)] break-words sm:text-base sm:font-semibold">
           {build.characterName}: {build.title[language]}
         </h3>
 
-        <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[var(--text-secondary)] line-clamp-2">
+        <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[var(--text-secondary)] line-clamp-3 sm:line-clamp-2">
           {build.summary[language]}
         </p>
 
@@ -182,11 +182,11 @@ export function BuildCard({
           {build.patchVersion && <><span aria-hidden="true">·</span><span className="font-mono-num">v{build.patchVersion}</span></>}
         </div>
 
-        <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-3">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-3">
           <button
             type="button"
             onClick={() => onSelect(build.id)}
-            className="min-h-[38px] rounded-lg bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-hover)] whitespace-nowrap shrink-0 transition-colors duration-150"
+            className="min-h-[42px] rounded-lg bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-hover)] whitespace-nowrap shrink-0 transition-colors duration-150 sm:min-h-[38px]"
           >
             {t.controls.readMore}
           </button>
@@ -194,7 +194,7 @@ export function BuildCard({
             type="button"
             onClick={() => onToggleSave(build.id)}
             aria-pressed={saved}
-            className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+            className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 sm:min-h-[38px] ${
               saved
                 ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
                 : 'border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -227,8 +227,8 @@ export function NewsCard({
         subtitle={item.publishedAt}
         aspectClass="aspect-[16/9]"
       />
-      <div className="flex flex-1 flex-col p-4">
-        <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+      <div className="flex min-w-0 flex-1 flex-col p-4">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
           <span>{item.category[language]}</span>
           <span aria-hidden="true">·</span>
           <span className="font-mono-num">{item.publishedAt}</span>
@@ -236,19 +236,19 @@ export function NewsCard({
           <span>{item.readTime}</span>
         </div>
 
-        <h3 className="mt-2 font-display text-base font-semibold text-[var(--text-primary)]">
+        <h3 className="mt-2 font-display text-lg font-bold leading-snug text-[var(--text-primary)] break-words sm:text-base sm:font-semibold">
           {item.title[language]}
         </h3>
-        <p className="mt-1.5 flex-1 text-sm text-[var(--text-secondary)] line-clamp-2">
+        <p className="mt-1.5 flex-1 text-sm text-[var(--text-secondary)] line-clamp-3 sm:line-clamp-2">
           {item.excerpt[language]}
         </p>
 
-        <div className="mt-4 flex items-center justify-between border-t border-[var(--border-hairline)] pt-3">
-          <span className="text-xs text-[var(--text-muted)]">{item.author}</span>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-3">
+          <span className="min-w-0 break-words text-xs text-[var(--text-muted)]">{item.author}</span>
           <button
             type="button"
             onClick={() => onOpen(item)}
-            className="min-h-[36px] rounded-md px-3 py-1.5 text-xs font-semibold text-[var(--accent-primary)] hover:bg-[var(--accent-soft)] whitespace-nowrap shrink-0"
+            className="min-h-[42px] rounded-md px-3.5 py-2 text-xs font-semibold text-[var(--accent-primary)] hover:bg-[var(--accent-soft)] whitespace-nowrap shrink-0 sm:min-h-[36px] sm:px-3 sm:py-1.5"
           >
             {t.controls.readMore}
           </button>
@@ -462,10 +462,10 @@ export function StatisticsCard({
   context?: string;
 }) {
   return (
-    <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
-      <p className="text-xs font-medium text-[var(--text-secondary)]">{label}</p>
-      <div className="mt-2 flex items-baseline justify-between gap-2">
-        <p className="font-mono-num text-2xl font-bold text-[var(--text-primary)]">{value}</p>
+    <div className="min-w-0 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 sm:p-4">
+      <p className="break-words text-xs font-medium text-[var(--text-secondary)]">{label}</p>
+      <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
+        <p className="font-mono-num text-xl font-bold text-[var(--text-primary)] sm:text-2xl">{value}</p>
         {delta && (
           <span className="font-mono-num inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-primary)]">
             <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
@@ -474,7 +474,7 @@ export function StatisticsCard({
         )}
       </div>
       {context && (
-        <p className="mt-1.5 text-xs text-[var(--text-muted)]">{context}</p>
+        <p className="mt-1.5 break-words text-xs text-[var(--text-muted)]">{context}</p>
       )}
     </div>
   );

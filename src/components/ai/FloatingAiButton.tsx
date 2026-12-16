@@ -65,8 +65,8 @@ export function FloatingAiButton() {
     <>
       {page !== 'mongol-ai' && (
         <button type="button" onClick={() => setOpen(true)} aria-label="Site AI туслах нээх"
-          className="fixed bottom-20 right-4 z-30 inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-white shadow-lg transition-colors hover:bg-[var(--accent-hover)] sm:bottom-6 sm:right-6">
-          <Bot className="h-4 w-4" aria-hidden="true" /><span>Site AI</span>
+          className="fixed bottom-5 right-4 z-30 inline-flex min-h-[52px] items-center gap-2.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-primary)] px-5 py-3 text-sm font-bold text-white shadow-xl ring-2 ring-white/15 transition-colors hover:bg-[var(--accent-hover)] sm:bottom-6 sm:right-6 sm:min-h-[48px] sm:ring-0">
+          <Bot className="h-5 w-5 shrink-0" aria-hidden="true" /><span>Site AI</span>
         </button>
       )}
       {open && (
