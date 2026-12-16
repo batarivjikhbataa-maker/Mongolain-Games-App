@@ -209,11 +209,6 @@ export function Sidebar() {
                     }`}
                   >
                     <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                    {typeof item.badge === 'number' && item.badge > 0 && (
-                      <span className="absolute -right-1 -top-1 min-w-4 rounded-full bg-[var(--accent-primary)] px-1 text-center text-[10px] font-semibold text-white">
-                        {item.badge > 9 ? '9+' : item.badge}
-                      </span>
-                    )}
                   </button>
                 </li>
               );
