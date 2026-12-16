@@ -62,8 +62,22 @@ jobs:
           fi
 
           BADGING="$("$AAPT2" dump badging "$APK_PATH")"
-          PACKAGE_NAME="$(echo "$BADGING" | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | head -n 1)"
-          MIN_SDK="$(echo "$BADGING" | sed -n "s/^sdkVersion:'\([^']*\)'.*/\1/p" | head -n 1)"
+          echo "=== APK Badging Metadata ==="
+          printf '%s\n' "$BADGING"
+          echo "============================"
+
+          PACKAGE_NAME="$(printf '%s\n' "$BADGING" | awk -F"'" '/^package:/ {print $2; exit}')"
+          MIN_SDK="$(printf '%s\n' "$BADGING" | awk -F"'" '/^sdkVersion:/ {print $2; exit}')"
+          if [ -z "$MIN_SDK" ]; then
+            MIN_SDK="$(printf '%s\n' "$BADGING" | awk -F"'" '/(^|[[:space:]])(sdkVersion|minSdkVersion)[:=]/ {print $2; exit}')"
+          fi
+
+          if [ -z "$PACKAGE_NAME" ] || [ -z "$MIN_SDK" ]; then
+            echo "Error: Failed to parse APK metadata (PACKAGE_NAME='$PACKAGE_NAME', MIN_SDK='$MIN_SDK')."
+            echo "Full APK metadata output:"
+            printf '%s\n' "$BADGING"
+            exit 1
+          fi
 
           if [ "$PACKAGE_NAME" != "com.mongolaingames.app" ]; then
             echo "Error: Expected package name 'com.mongolaingames.app', got '$PACKAGE_NAME'"
