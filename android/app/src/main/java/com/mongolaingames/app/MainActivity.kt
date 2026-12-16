@@ -114,6 +114,8 @@ class MainActivity : AppCompatActivity() {
 
         val initialWebView = findViewById<WebView>(R.id.webView)
         attachWebView(initialWebView)
+        // Refresh only WebView's HTTP resource cache; preserve cookies and DOM storage sessions.
+        initialWebView.clearCache(true)
 
         if (savedInstanceState != null) {
             lastAttemptedUrl = savedInstanceState.getString(STATE_LAST_URL) ?: BuildConfig.SITE_URL
@@ -577,6 +579,8 @@ class MainActivity : AppCompatActivity() {
         val activeWebView = webView ?: return
         val target = lastAttemptedUrl.takeIf { UrlRoutingPolicy.isHttpsUrl(it) }
             ?: BuildConfig.SITE_URL
+        // Retry with fresh HTTP resources without clearing authentication cookies or local storage.
+        activeWebView.clearCache(true)
         if (hasLoadedSuccessfully && activeWebView.url == target) {
             activeWebView.reload()
         } else {
