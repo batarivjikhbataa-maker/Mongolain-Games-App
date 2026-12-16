@@ -196,9 +196,23 @@ export function Header() {
         <div className="flex w-full items-center justify-between gap-1.5 sm:w-auto sm:justify-end sm:gap-2 shrink-0">
           <button
             type="button"
+            onClick={() => setMobileDrawerOpen(!mobileDrawerOpen)}
+            aria-expanded={mobileDrawerOpen}
+            aria-label={mobileDrawerOpen ? t.controls.close : t.nav.more}
+            className={`flex sm:hidden h-11 min-w-[46px] items-center justify-center rounded-lg border px-2.5 transition-colors duration-150 shrink-0 ${
+              mobileDrawerOpen
+                ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                : 'border-[var(--accent-border)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
+            }`}
+          >
+            <Menu className="h-5 w-5 shrink-0" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
             onClick={() => setGlobalSearchOpen(true)}
             aria-label={t.controls.quickSearch}
-            className="flex h-10 flex-1 sm:flex-none sm:w-10 xl:w-auto items-center justify-center xl:gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] xl:px-3 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap shrink-0 transition-colors duration-150"
+            className="flex h-11 sm:h-10 flex-1 sm:flex-none sm:w-10 xl:w-auto items-center justify-center xl:gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] xl:px-3 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap shrink-0 transition-colors duration-150"
           >
             <Search className="h-[18px] w-[18px] sm:h-4 sm:w-4 shrink-0" aria-hidden="true" />
             <span className="hidden xl:inline">{t.controls.quickSearch}</span>
@@ -208,7 +222,7 @@ export function Header() {
             type="button"
             onClick={() => setLanguage(language === 'en' ? 'mn' : 'en')}
             aria-label={t.controls.language}
-            className="flex h-10 flex-1 sm:flex-none items-center justify-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 sm:px-2.5 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] whitespace-nowrap shrink-0 transition-colors duration-150"
+            className="flex h-11 sm:h-10 flex-1 sm:flex-none items-center justify-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 sm:px-2.5 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] whitespace-nowrap shrink-0 transition-colors duration-150"
           >
             <Globe className="h-[18px] w-[18px] sm:h-3.5 sm:w-3.5 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
             <span className="font-mono-num">{language.toUpperCase()}</span>
@@ -231,7 +245,7 @@ export function Header() {
               )
             }
             aria-label={t.controls.theme}
-            className="flex xl:hidden h-10 flex-1 sm:flex-none sm:w-10 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+            className="flex xl:hidden h-11 sm:h-10 flex-1 sm:flex-none sm:w-10 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
           >
             <ThemeIcon className="h-[18px] w-[18px] sm:h-4 sm:w-4" aria-hidden="true" />
           </button>
@@ -241,7 +255,7 @@ export function Header() {
             onClick={() => setSeasonalSettingsOpen(true)}
             aria-label={t.seasonal.settingsBtn}
             title={t.seasonal.settingsBtn}
-            className={`flex h-10 flex-1 sm:flex-none sm:w-10 items-center justify-center rounded-lg border transition-colors duration-150 ${
+            className={`flex h-11 sm:h-10 flex-1 sm:flex-none sm:w-10 items-center justify-center rounded-lg border transition-colors duration-150 ${
               isSeasonalActive
                 ? 'border-[var(--winter-gold-border)] bg-[var(--winter-gold-soft)] text-[var(--winter-gold)] hover:border-[var(--winter-gold)]'
                 : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]'
@@ -254,7 +268,7 @@ export function Header() {
             type="button"
             onClick={() => setPage('notifications')}
             aria-label={t.nav.notifications}
-            className={`relative flex h-10 flex-1 sm:flex-none sm:min-w-[40px] items-center justify-center gap-1 rounded-lg border px-2 sm:px-2.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors duration-150 ${
+            className={`relative flex h-11 sm:h-10 flex-1 sm:flex-none sm:min-w-[40px] items-center justify-center gap-1 rounded-lg border px-2 sm:px-2.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors duration-150 ${
               isSeasonalActive
                 ? 'border-[var(--winter-gold-border)] bg-[var(--bg-surface)]'
                 : 'border-[var(--border-hairline)] bg-[var(--bg-surface)]'

@@ -92,7 +92,7 @@ export function MobileDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col justify-end bg-black/60 backdrop-blur-xs lg:hidden"
+      className="fixed inset-0 z-50 hidden sm:flex lg:hidden flex-col justify-end bg-black/60 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-label={t.nav.more}

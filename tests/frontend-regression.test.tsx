@@ -184,7 +184,7 @@ describe('Frontend Regression & Rendering Tests', () => {
     assert.equal(authClosedHtml, '');
   });
 
-  it('preserves MobileDrawer, Header, and SeasonalAdminPanel responsive & RBAC wiring', () => {
+  it('preserves MobileDrawer, Header, Sidebar, and SeasonalAdminPanel responsive & RBAC wiring', () => {
     const mobileDrawerSrc = readFileSync(
       join(process.cwd(), 'src', 'components', 'layout', 'MobileDrawer.tsx'),
       'utf8',
@@ -197,6 +197,10 @@ describe('Frontend Regression & Rendering Tests', () => {
       join(process.cwd(), 'src', 'components', 'layout', 'Header.tsx'),
       'utf8',
     );
+    const sidebarSrc = readFileSync(
+      join(process.cwd(), 'src', 'components', 'layout', 'Sidebar.tsx'),
+      'utf8',
+    );
 
     assert.ok(mobileDrawerSrc.includes("id: 'mongol-ai'"));
     assert.ok(mobileDrawerSrc.includes('signOut'));
@@ -204,5 +208,11 @@ describe('Frontend Regression & Rendering Tests', () => {
     assert.ok(seasonalAdminSrc.includes('adminChallengeGoalMn'));
     assert.ok(headerSrc.includes('openAuthModal'));
     assert.ok(headerSrc.includes('signOut'));
+    const mobileMenuPos = headerSrc.indexOf('setMobileDrawerOpen(!mobileDrawerOpen)', headerSrc.indexOf('Zone 3'));
+    const searchPos = headerSrc.indexOf('setGlobalSearchOpen(true)');
+    assert.ok(mobileMenuPos !== -1 && searchPos !== -1 && mobileMenuPos < searchPos);
+    assert.ok(sidebarSrc.includes('setMobileDrawerOpen(false)'));
+    assert.ok(sidebarSrc.includes('Сан дахь статистик'));
+    assert.ok(sidebarSrc.includes('Genshin билдүүд'));
   });
 });
