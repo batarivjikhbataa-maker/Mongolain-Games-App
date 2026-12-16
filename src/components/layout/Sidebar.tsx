@@ -45,7 +45,6 @@ export function Sidebar() {
     t,
   } = useApp();
 
-  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
 
   const mobilePrimaryItems: { id: PageId; label: string; icon: typeof Home }[] = [
     { id: 'home', label: t.nav.home, icon: Home },
@@ -83,14 +82,6 @@ export function Sidebar() {
     { id: 'notifications', label: t.nav.notifications, icon: Bell, badge: unreadCount },
     { id: 'admin', label: t.nav.admin, icon: ShieldCheck },
   ];
-
-  const isSecondaryActive = mobileMoreItems.some((item) => item.id === page);
-
-  useEffect(() => {
-    if (isSecondaryActive) {
-      setMobileMoreOpen(true);
-    }
-  }, [isSecondaryActive]);
 
   useEffect(() => {
     if (!mobileDrawerOpen || typeof window === 'undefined') return;
@@ -181,141 +172,53 @@ export function Sidebar() {
           isSeasonalActive ? 'border-[var(--winter-gold-border)]' : 'border-[var(--border-hairline)]'
         } ${
           mobileDrawerOpen
-            ? 'fixed inset-y-0 left-0 z-50 flex w-[280px] max-w-[84vw] shadow-2xl sm:static sm:z-auto sm:shadow-none'
+            ? 'fixed inset-y-0 left-0 z-50 flex w-[68px] max-w-[68px] shadow-2xl sm:static sm:z-auto sm:shadow-none'
             : 'hidden sm:flex'
         } ${desktopWidthClass}`}
       >
-        {/* Mobile Slide-Out Sidebar Header (< 640px) */}
-        <div className="flex sm:hidden items-center justify-between border-b border-[var(--border-hairline)] px-4 py-3">
-          <span className="inline-flex min-w-0 items-center gap-2 font-display text-base font-bold tracking-tight text-[var(--text-primary)]">
-            {isSeasonalActive && (
-              <WinterCrestIcon className="h-4 w-4 text-[var(--winter-gold)] shrink-0" />
-            )}
-            <span className="truncate">
-              MONGOLAIN <span className="text-[var(--accent-primary)]">GAMES</span>
-            </span>
-          </span>
+        {/* Mobile icon-only Sidebar (< 640px) */}
+        <div className="flex sm:hidden items-center justify-center border-b border-[var(--border-hairline)] px-1 py-2">
           <button
             type="button"
             onClick={() => setMobileDrawerOpen(false)}
             aria-label={t.controls.close}
+            title={t.controls.close}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-border)]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Mobile Vertical Sidebar Navigation (< 640px) */}
-        <nav className="flex-1 overflow-y-auto px-3 py-3 pb-8 sm:hidden">
-          <ul className="space-y-1.5">
-            {mobilePrimaryItems.map((item) => {
+        <nav aria-label="Mobile navigation" className="flex-1 overflow-y-auto px-2 py-3 sm:hidden">
+          <ul className="flex flex-col items-center gap-2">
+            {[...mobilePrimaryItems, ...mobileMoreItems].map((item) => {
               const Icon = item.icon;
               const active = page === item.id;
               return (
-                <li key={item.id}>
+                <li key={item.id} className="w-full">
                   <button
                     type="button"
                     onClick={() => handleMobileSelect(item.id)}
+                    aria-label={item.label}
+                    title={item.label}
                     aria-current={active ? 'page' : undefined}
-                    className={`flex min-h-[48px] w-full items-center gap-3.5 rounded-xl px-3.5 py-2.5 text-left text-[15px] font-medium transition-colors duration-150 ${
+                    className={`relative mx-auto flex h-11 w-11 items-center justify-center rounded-xl transition-colors duration-150 ${
                       active
                         ? 'bg-[var(--accent-primary)] text-white shadow-sm'
-                        : 'text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
+                        : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                    <span className="flex-1 truncate">{item.label}</span>
+                    {typeof item.badge === 'number' && item.badge > 0 && (
+                      <span className="absolute -right-1 -top-1 min-w-4 rounded-full bg-[var(--accent-primary)] px-1 text-center text-[10px] font-semibold text-white">
+                        {item.badge > 9 ? '9+' : item.badge}
+                      </span>
+                    )}
                   </button>
                 </li>
               );
             })}
-
-            <li>
-              <button
-                type="button"
-                onClick={() => setMobileMoreOpen((prev) => !prev)}
-                aria-expanded={mobileMoreOpen}
-                className={`flex min-h-[48px] w-full items-center gap-3.5 rounded-xl px-3.5 py-2.5 text-left text-[15px] font-medium transition-colors duration-150 ${
-                  mobileMoreOpen || isSecondaryActive
-                    ? 'bg-[var(--bg-elevated)] text-[var(--accent-primary)]'
-                    : 'text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
-                }`}
-              >
-                <MoreHorizontal className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <span className="flex-1 truncate">{t.nav.more}</span>
-                {unreadCount > 0 && (
-                  <span className="font-mono-num rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--accent-primary)]">
-                    {unreadCount}
-                  </span>
-                )}
-                {mobileMoreOpen ? (
-                  <ChevronDown className="h-4 w-4 shrink-0" aria-hidden="true" />
-                ) : (
-                  <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                )}
-              </button>
-
-              {mobileMoreOpen && (
-                <ul className="mt-1.5 space-y-1 border-l border-[var(--border-hairline)] pl-3">
-                  {mobileMoreItems.map((item) => {
-                    const Icon = item.icon;
-                    const active = page === item.id;
-                    return (
-                      <li key={item.id}>
-                        <button
-                          type="button"
-                          onClick={() => handleMobileSelect(item.id)}
-                          aria-current={active ? 'page' : undefined}
-                          className={`flex min-h-[44px] w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors duration-150 ${
-                            active
-                              ? 'bg-[var(--accent-primary)] text-white'
-                              : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]'
-                          }`}
-                        >
-                          <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-                          <span className="flex-1 truncate">{item.label}</span>
-                          {typeof item.badge === 'number' && item.badge > 0 && (
-                            <span
-                              className={`font-mono-num text-xs font-semibold ${
-                                active ? 'text-white/90' : 'text-[var(--accent-primary)]'
-                              }`}
-                            >
-                              {item.badge}
-                            </span>
-                          )}
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </li>
           </ul>
-
-          <div className="mt-4 border-t border-[var(--border-hairline)] pt-3">
-            <p className="mb-2 text-xs font-medium text-[var(--text-muted)]">
-              {t.controls.rolePreview}
-            </p>
-            <div className="flex flex-wrap gap-1 rounded-lg bg-[var(--bg-elevated)] p-1">
-              {roles.map((r) => {
-                const active = previewRole === r.id;
-                return (
-                  <button
-                    key={r.id}
-                    type="button"
-                    onClick={() => setPreviewRole(r.id)}
-                    className={`flex-1 rounded-md px-2 py-2 text-xs font-medium whitespace-nowrap transition-colors duration-150 ${
-                      active
-                        ? 'bg-[var(--bg-surface)] text-[var(--accent-primary)] shadow-xs'
-                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                    }`}
-                  >
-                    {r.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
         </nav>
 
         {/* Desktop Sidebar Toggle Header (>= 1024px) */}
