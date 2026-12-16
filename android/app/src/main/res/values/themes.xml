@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MongolainGames" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/mg_accent_primary</item>
+        <item name="colorOnPrimary">@color/mg_text_primary</item>
+        <item name="colorSurface">@color/mg_bg_surface</item>
+        <item name="colorOnSurface">@color/mg_text_primary</item>
+        <item name="android:colorBackground">@color/mg_bg_canvas</item>
+        <item name="android:windowBackground">@color/mg_bg_canvas</item>
+        <item name="android:statusBarColor">@color/mg_bg_canvas</item>
+        <item name="android:navigationBarColor">@color/mg_bg_canvas</item>
+    </style>
+
+    <style name="Theme.MongolainGames.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/mg_bg_canvas</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.MongolainGames</item>
+    </style>
+</resources>

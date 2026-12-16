@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'feature/**'
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies from bun.lock
+        run: bun install --frozen-lockfile
+
+      - name: Setup Deno for Supabase Edge Functions
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Type-check Admin AI Edge Function
+        run: deno check supabase/functions/admin-ai/index.ts
+      - name: Type-check User AI and Site AI Edge Function
+        run: deno check supabase/functions/lore-ai/index.ts
+      - name: Type-check Admin AI research Edge Function
+        run: deno check supabase/functions/admin-ai-research/index.ts
+
+      - name: TypeScript check
+        run: bun run lint
+
+      - name: Run automated tests
+        run: bun run test
+
+      - name: Build production bundle
+        run: bun run build

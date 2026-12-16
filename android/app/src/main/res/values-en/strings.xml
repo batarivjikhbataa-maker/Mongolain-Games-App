@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_title">No internet connection</string>
+    <string name="offline_message">Check your Wi-Fi or mobile data connection and try loading Mongolain Games again.</string>
+    <string name="error_title">Unable to load page</string>
+    <string name="error_message">Something went wrong while connecting to the server. Please wait a moment and retry.</string>
+    <string name="ssl_error_title">Secure connection could not be verified</string>
+    <string name="ssl_error_message">The HTTPS certificate for this page could not be verified, so the connection was cancelled to keep you safe.</string>
+    <string name="reconnected_hint">Connection restored</string>
+    <string name="retry_button">Retry</string>
+    <string name="press_back_again">Press back again to exit</string>
+    <string name="no_browser_available">No browser app found to open this link.</string>
+    <string name="no_file_picker_available">No file picker app found on this device.</string>
+    <string name="blocked_insecure_link">Only secure HTTPS links can be opened.</string>
+    <string name="error_icon_description">Connection error icon</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Mongolain Games</string>
+    <string name="brand_label" translatable="false">MONGOLAIN GAMES</string>
+    <string name="offline_title">Интернэт холболтгүй байна</string>
+    <string name="offline_message">Mongolain Games-ийг нээхийн тулд Wi-Fi эсвэл мобайл дата холболтоо шалгаад дахин оролдоно уу.</string>
+    <string name="error_title">Хуудсыг ачаалж чадсангүй</string>
+    <string name="error_message">Сервертэй холбогдоход алдаа гарлаа. Түр хүлээгээд дахин оролдоно уу.</string>
+    <string name="ssl_error_title">Аюулгүй холболт баталгаажсангүй</string>
+    <string name="ssl_error_message">Энэ хуудасны HTTPS гэрчилгээг баталгаажуулж чадсангүй тул таны аюулгүй байдлын үүднээс холболтыг зогсоолоо.</string>
+    <string name="reconnected_hint">Интернэт холболт сэргэлээ</string>
+    <string name="retry_button">Дахин оролдох</string>
+    <string name="press_back_again">Гарахын тулд дахин буцах товчийг дарна уу</string>
+    <string name="no_browser_available">Холбоосыг нээх хөтөч олдсонгүй.</string>
+    <string name="no_file_picker_available">Файл сонгох апп олдсонгүй.</string>
+    <string name="blocked_insecure_link">Зөвхөн аюулгүй HTTPS холбоосыг нээх боломжтой.</string>
+    <string name="error_icon_description">Холболтын алдааны дүрс</string>
+</resources>

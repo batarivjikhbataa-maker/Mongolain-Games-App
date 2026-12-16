@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #F8F8FA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F1F1F5;
+  --bg-overlay: rgba(255, 255, 255, 0.9);
+  --accent-primary: #C81E1E;
+  --accent-hover: #991B1B;
+  --accent-soft: rgba(200, 30, 30, 0.1);
+  --accent-border: rgba(200, 30, 30, 0.28);
+  --text-primary: #111115;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --border-hairline: #E2E2E8;
+  --status-success: #15803D;
+  --status-warning: #B45309;
+  --status-danger: #B91C1C;
+  --status-info: #1D4ED8;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.dark {
+  --bg-canvas: #0B0B0D;
+  --bg-surface: #151518;
+  --bg-elevated: #1D1D22;
+  --bg-overlay: rgba(11, 11, 13, 0.9);
+  --accent-primary: #DC2626;
+  --accent-hover: #B91C1C;
+  --accent-soft: rgba(220, 38, 38, 0.14);
+  --accent-border: rgba(220, 38, 38, 0.35);
+  --text-primary: #F5F5F5;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --border-hairline: #2A2A30;
+  --status-success: #22C55E;
+  --status-warning: #F59E0B;
+  --status-danger: #EF4444;
+  --status-info: #60A5FA;
+}
+
+.seasonal-winter {
+  --winter-pine: #166534;
+  --winter-pine-soft: rgba(22, 101, 52, 0.10);
+  --winter-pine-border: rgba(22, 101, 52, 0.28);
+  --winter-gold: #B45309;
+  --winter-gold-soft: rgba(180, 83, 9, 0.08);
+  --winter-gold-border: rgba(180, 83, 9, 0.28);
+  --winter-snow: #FFFFFF;
+  --winter-frost-border: rgba(148, 163, 184, 0.35);
+}
+
+.dark.seasonal-winter {
+  --winter-pine: #15803D;
+  --winter-pine-soft: rgba(21, 128, 61, 0.14);
+  --winter-pine-border: rgba(34, 197, 94, 0.26);
+  --winter-gold: #D4AF37;
+  --winter-gold-soft: rgba(212, 175, 55, 0.10);
+  --winter-gold-border: rgba(212, 175, 55, 0.32);
+  --winter-snow: #F8FAFC;
+  --winter-frost-border: rgba(248, 250, 252, 0.14);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    margin: 0;
+    min-height: 100vh;
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dark.seasonal-winter body {
+    background-image:
+      radial-gradient(ellipse 80% 45% at 15% 0%, rgba(21, 128, 61, 0.09), transparent 65%),
+      radial-gradient(ellipse 70% 40% at 85% 0%, rgba(212, 175, 55, 0.06), transparent 60%);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+.seasonal-winter .winter-card-frame {
+  border-color: var(--winter-gold-border);
+  box-shadow: inset 0 1px 0 0 var(--winter-frost-border);
+}
+
+.seasonal-winter .winter-card-frame:hover {
+  border-color: var(--winter-gold);
+}
+
+@keyframes lore-snowfall {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--flake-opacity, 0.5);
+  }
+  50% {
+    transform: translate3d(var(--flake-drift, 18px), 50vh, 0);
+    opacity: var(--flake-opacity, 0.5);
+  }
+  90% {
+    opacity: var(--flake-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(calc(var(--flake-drift, 18px) * -0.5), 108vh, 0);
+    opacity: 0;
+  }
+}
+
+.lore-snowflake {
+  position: absolute;
+  top: 0;
+  will-change: transform, opacity;
+  animation: lore-snowfall var(--flake-duration, 13s) linear var(--flake-delay, 0s) infinite;
+}
+
+@keyframes lore-winter-glow {
+  0%, 100% {
+    opacity: 0.16;
+  }
+  50% {
+    opacity: 0.32;
+  }
+}
+
+.lore-banner-glow {
+  animation: lore-winter-glow 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .lore-snowflake,
+  .lore-banner-glow {
+    display: none !important;
+  }
+}

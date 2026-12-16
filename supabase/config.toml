@@ -1,0 +1,11 @@
+[functions.lore-ai]
+verify_jwt = false
+
+[functions.admin-ai]
+verify_jwt = true
+
+[functions.steam-integration]
+verify_jwt = false
+
+[functions.admin-ai-research]
+verify_jwt = true
