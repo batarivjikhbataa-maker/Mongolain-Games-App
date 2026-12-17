@@ -7,13 +7,14 @@ on:
       - main
     paths:
       - 'android/**'
+      - '.github/workflows/android-apk.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-debug-apk:
-    name: Build & Verify Debug APK
+    name: Build, Verify & Publish Android APK
     runs-on: ubuntu-latest
 
     steps:
@@ -74,7 +75,6 @@ jobs:
 
           if [ -z "$PACKAGE_NAME" ] || [ -z "$MIN_SDK" ]; then
             echo "Error: Failed to parse APK metadata (PACKAGE_NAME='$PACKAGE_NAME', MIN_SDK='$MIN_SDK')."
-            echo "Full APK metadata output:"
             printf '%s\n' "$BADGING"
             exit 1
           fi
@@ -101,11 +101,11 @@ jobs:
 
           {
             echo "## Android Debug APK Verification"
-            echo "- **File**: \`$APK_PATH\`"
-            echo "- **Package Name**: \`$PACKAGE_NAME\`"
-            echo "- **Minimum SDK**: \`$MIN_SDK\`"
+            echo "- **File**: `$APK_PATH`"
+            echo "- **Package Name**: `$PACKAGE_NAME`"
+            echo "- **Minimum SDK**: `$MIN_SDK`"
             echo "- **File Size**: $SIZE_HUMAN ($SIZE_BYTES bytes)"
-            echo "- **SHA-256**: \`$SHA256\`"
+            echo "- **SHA-256**: `$SHA256`"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload Debug APK Artifact
@@ -115,3 +115,20 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 14
           if-no-files-found: error
+
+      - name: Publish permanent latest APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Mongolain Games - Latest APK
+          body: |
+            Latest verified Android APK for Mongolain Games.
+
+            Stable download URL:
+            https://github.com/batarivjikhbataa-maker/Mongolain-Games-App/releases/latest/download/Mongolain-Games-App.apk
+
+            This release is updated automatically after each successful build on main.
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          overwrite_files: true
+          make_latest: true
+          prerelease: false
